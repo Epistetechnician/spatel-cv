@@ -479,7 +479,7 @@ impl AnswerEngine {
             }
         }
 
-        sentence_scores.sort_by(|left, right| right.0.cmp(&left.0));
+        sentence_scores.sort_by_key(|left| std::cmp::Reverse(left.0));
 
         let mut selected = Vec::new();
         for (_, sentence) in sentence_scores {
